@@ -394,37 +394,6 @@ impl From<DRot2> for Rot2 {
 }
 
 // Nalgebra conversions
-#[cfg(feature = "nalgebra")]
-mod nalgebra_conv {
-    use super::*;
-
-    impl From<Rot2> for nalgebra::UnitComplex<f32> {
-        fn from(r: Rot2) -> Self {
-            nalgebra::UnitComplex::from_cos_sin_unchecked(r.re, r.im)
-        }
-    }
-
-    impl From<nalgebra::UnitComplex<f32>> for Rot2 {
-        fn from(r: nalgebra::UnitComplex<f32>) -> Self {
-            Self { re: r.re, im: r.im }
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<DRot2> for nalgebra::UnitComplex<f64> {
-        fn from(r: DRot2) -> Self {
-            nalgebra::UnitComplex::from_cos_sin_unchecked(r.re, r.im)
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<nalgebra::UnitComplex<f64>> for DRot2 {
-        fn from(r: nalgebra::UnitComplex<f64>) -> Self {
-            Self { re: r.re, im: r.im }
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

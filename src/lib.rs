@@ -22,10 +22,9 @@
 //! - `std` (default): Enables standard library support
 //! - `serde`: Enables serialization support via serde
 //! - `bytemuck`: Enables bytemuck derive for Rot2/DRot2
-//! - `nalgebra`: Enables conversions to/from nalgebra types
 //! - `libm`: Uses libm for no_std math operations
 //!
-//! ### Type-gating features (mirror glam 0.33)
+//! ### Type-gating features (mirror glam 0.34)
 //!
 //! These transitively enable the matching feature on `glam`. They control which
 //! type aliases the underlying `glam` re-export exposes; glamx adds extension

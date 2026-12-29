@@ -410,49 +410,6 @@ impl From<DPose2> for Pose2 {
 }
 
 // Nalgebra conversions
-#[cfg(feature = "nalgebra")]
-mod nalgebra_conv {
-    use super::*;
-
-    impl From<Pose2> for nalgebra::Isometry2<f32> {
-        fn from(p: Pose2) -> Self {
-            nalgebra::Isometry2 {
-                translation: p.translation.into(),
-                rotation: p.rotation.into(),
-            }
-        }
-    }
-
-    impl From<nalgebra::Isometry2<f32>> for Pose2 {
-        fn from(iso: nalgebra::Isometry2<f32>) -> Self {
-            Self {
-                rotation: Rot2::from_cos_sin_unchecked(iso.rotation.re, iso.rotation.im),
-                translation: glam::Vec2::new(iso.translation.x, iso.translation.y),
-            }
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<DPose2> for nalgebra::Isometry2<f64> {
-        fn from(p: DPose2) -> Self {
-            nalgebra::Isometry2 {
-                translation: p.translation.into(),
-                rotation: p.rotation.into(),
-            }
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<nalgebra::Isometry2<f64>> for DPose2 {
-        fn from(iso: nalgebra::Isometry2<f64>) -> Self {
-            Self {
-                rotation: DRot2::from_cos_sin_unchecked(iso.rotation.re, iso.rotation.im),
-                translation: glam::DVec2::new(iso.translation.x, iso.translation.y),
-            }
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;

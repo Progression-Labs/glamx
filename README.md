@@ -28,7 +28,6 @@ This crate re-exports all of glam's types, so you can use it as a drop-in replac
 | `f64` (default via `all-types`) | Enables `f64` glam types and the corresponding glamx `D*` types (`DRot2`, `DPose2`, `DSymmetricEigen2`, ...) |
 | `serde`         | Enables serialization via serde        |
 | `bytemuck`      | Enables bytemuck derives for `Rot2`/`DRot2` |
-| `nalgebra`      | Enables conversions to/from nalgebra types |
 | `libm`          | Uses libm for `no_std` math operations |
 | `approx`        | Enables approximate comparison traits  |
 | `rand`          | Enables random generation support      |

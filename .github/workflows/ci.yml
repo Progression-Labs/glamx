@@ -44,7 +44,6 @@ jobs:
       # Individual features
       - run: cargo check --features serde
       - run: cargo check --features bytemuck
-      - run: cargo check --features nalgebra
       - run: cargo check --features approx
       - run: cargo check --features rand
       # All features

@@ -1,3 +1,8 @@
+# v0.4.0
+
+- Update to `glam 0.34`. `rkyv` is glam's `rkyv-08` and `encase` its `encase-012`.
+- Remove `fast-math`, which glam dropped, and `nalgebra`, which has no conversions for glam 0.34 yet.
+
 # v0.3.1
 
 - Add `From` conversions between `Pose2`/`Pose3` and their `(translation, rotation)` tuples.

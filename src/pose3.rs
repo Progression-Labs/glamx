@@ -511,59 +511,6 @@ impl From<Pose3A> for Pose3 {
 }
 
 // Nalgebra conversions
-#[cfg(feature = "nalgebra")]
-mod nalgebra_conv {
-    use super::*;
-
-    impl From<Pose3> for nalgebra::Isometry3<f32> {
-        fn from(p: Pose3) -> Self {
-            nalgebra::Isometry3 {
-                translation: p.translation.into(),
-                rotation: p.rotation.into(),
-            }
-        }
-    }
-
-    impl From<nalgebra::Isometry3<f32>> for Pose3 {
-        fn from(iso: nalgebra::Isometry3<f32>) -> Self {
-            Self {
-                rotation: glam::Quat::from_xyzw(
-                    iso.rotation.i,
-                    iso.rotation.j,
-                    iso.rotation.k,
-                    iso.rotation.w,
-                ),
-                translation: glam::Vec3::new(
-                    iso.translation.x,
-                    iso.translation.y,
-                    iso.translation.z,
-                ),
-                padding: 0,
-            }
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<DPose3> for nalgebra::Isometry3<f64> {
-        fn from(p: DPose3) -> Self {
-            nalgebra::Isometry3 {
-                translation: p.translation.into(),
-                rotation: p.rotation.into(),
-            }
-        }
-    }
-
-    #[cfg(feature = "f64")]
-    impl From<nalgebra::Isometry3<f64>> for DPose3 {
-        fn from(iso: nalgebra::Isometry3<f64>) -> Self {
-            Self {
-                rotation: iso.rotation.into(),
-                translation: iso.translation.into(),
-            }
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
